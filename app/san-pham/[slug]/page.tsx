@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/app/data/productData";
+import CarQuotation from "@/app/components/CarQuotation";
+import { getCarAppearance } from "@/app/data/carAppearance";
+import { getCarPricing, getStartingPrice } from "@/app/data/carPricing";
 
 const BASE_URL = "https://www.hyundaigialaiofficial.com.vn";
 
@@ -55,8 +58,6 @@ type DetailSection = {
 
 type ProductRecord = Record<string, unknown> & {
   name?: string;
-  price?: string;
-  variants?: Array<{ name?: string; price?: string }>;
   specs?: Record<string, string>;
   highlight?: {
     videoId?: string | null;
@@ -247,7 +248,7 @@ export default async function CarDetailPage({
   const detailData = getDetailData(slug);
   if (!detailData) notFound();
 
-  const carName = detailData.product.name;
+  const carName = detailData.product.name ?? slug;
   const sections = detailData.sections;
   const heroImage =
     sections.find((section) => section.key === "highlights")?.images[0] ??
@@ -267,15 +268,9 @@ export default async function CarDetailPage({
   const tabParam = Array.isArray(sp.tab) ? sp.tab[0] : sp.tab;
   const activeSection =
     sections.find((section) => section.key === tabParam) ?? sections[0];
-  const variants = (detailData.product.variants ?? []) as Array<{
-    name?: string;
-    price?: string;
-  }>;
+  const pricing = getCarPricing(slug);
   const specs = (detailData.product.specs ?? {}) as Record<string, string>;
-  const listedPrice = variants.find((variant) => variant.price)?.price;
-  const price = listedPrice && /^\d{1,3}(?:\.\d{3})+ VNĐ$/.test(listedPrice)
-    ? listedPrice.replace(/[^\d]/g, "")
-    : undefined;
+  const price = getStartingPrice(slug);
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -329,22 +324,20 @@ export default async function CarDetailPage({
         </div>
       )}
 
-      <div className="w-full bg-[#0f3167] text-white">
+      <div className="sticky top-0 z-30 w-full bg-[#0f3167] text-white">
         <div className="mx-auto w-full max-w-[1280px] px-4 py-5 sm:px-6 sm:py-6">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-45">
-            <div>
-              <h1 className="text-4xl font-extrabold text-white">{carName}</h1>
-            </div>
+          <div className="flex min-w-0 items-center gap-5 overflow-x-auto overflow-y-hidden [scrollbar-width:none] sm:gap-8 [&::-webkit-scrollbar]:hidden">
+            <h1 className="shrink-0 text-3xl font-extrabold whitespace-nowrap text-white sm:text-4xl">{carName}</h1>
 
             <nav
               aria-label="Chi tiết xe"
-              className="flex items-center gap-4 overflow-x-auto sm:gap-6"
+              className="ml-auto flex shrink-0 items-center gap-4 sm:gap-6"
             >
               {visibleTabs.map((tab) => (
                 <Link
                   key={tab.key}
                   href={`/san-pham/${slug}?tab=${tab.key}`}
-                  className={`whitespace-nowrap border-b-2 pb-2 text-base font-semibold transition ${
+                  className={`whitespace-nowrap border-b-2 py-2 text-base font-semibold transition ${
                     tab.key === activeSection?.key
                       ? "border-cyan-300 text-cyan-200"
                       : "border-transparent text-white/90 hover:text-white"
@@ -367,23 +360,8 @@ export default async function CarDetailPage({
 
       <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6">
         <div className="mt-6 space-y-6">
-          {variants.length > 0 && (
-            <article className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200 sm:p-6">
-              <h2 className="text-2xl font-extrabold text-zinc-900">
-                Phiên bản & giá
-              </h2>
-              <div className="mt-4 space-y-2">
-                {variants.map((variant) => (
-                  <div
-                    key={`${variant.name}-${variant.price}`}
-                    className="flex flex-col justify-between rounded-lg bg-zinc-50 px-4 py-3 text-sm text-zinc-700 sm:flex-row sm:items-center"
-                  >
-                    <span className="font-semibold">{variant.name}</span>
-                    <span className="text-blue-900">{variant.price}</span>
-                  </div>
-                ))}
-              </div>
-            </article>
+          {pricing && activeSection?.key === "highlights" && (
+            <CarQuotation key={slug} carName={carName} appearance={getCarAppearance(slug)} {...pricing} />
           )}
 
           {activeSection && (

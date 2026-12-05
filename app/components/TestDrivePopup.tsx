@@ -65,7 +65,7 @@ export default function TestDrivePopup() {
 
   return (
     <div className="fixed inset-0 z-60 flex items-center justify-center bg-slate-950/60 p-4">
-      <div className="relative w-full max-w-[560px] rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-zinc-200 sm:p-8">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-zinc-200 sm:p-8">
         <button
           type="button"
           aria-label="Đóng"

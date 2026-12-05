@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 type ProductItem = {
   name: string;
   image: string;
-  price: string;
+  price?: string;
   slug?: string;
 };
 
@@ -52,8 +52,17 @@ export default function ProductGrid({ products }: ProductGridProps) {
               <h3 className="mt-3 text-base font-semibold text-zinc-800 sm:mt-4 sm:text-[18px]">
                 {product.name}
               </h3>
-              <p className="mt-1 text-sm font-semibold text-zinc-700">{product.price}</p>
+              <p className="mt-1 text-sm font-bold text-[#103461]">{product.price ?? "Giá liên hệ"}</p>
             </Link>
+            {product.price && product.slug && (
+              <Link
+                href={`/san-pham/${product.slug}#bao-gia`}
+                aria-label={`Xem báo giá lăn bánh ${product.name}`}
+                className="mt-1 inline-flex min-h-11 items-center rounded-md border border-blue-200 px-4 text-sm font-bold text-[#103461] hover:bg-blue-50"
+              >
+                Xem báo giá
+              </Link>
+            )}
           </article>
         ))}
       </div>
