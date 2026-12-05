@@ -7,6 +7,7 @@ import PromoBar from "./components/PromoBar";
 import LocationSection from "./components/LocationSection";
 import HomeNewsSection from "./components/HomeNewsSection";
 import HomeServiceSection from "./components/HomeServiceSection";
+import { getStartingPriceLabel } from "./data/carPricing";
 
 const homeUrl = "https://www.hyundaigialaiofficial.com.vn/";
 const siteName = "Hyundai Gia Lai";
@@ -65,21 +66,6 @@ const productNameMap: Record<string, string> = {
   venue: "Venue",
 };
 
-const productPriceMap: Record<string, string> = {
-  accent: "Giá: từ 455 triệu",
-  creta: "Giá: từ 599 triệu",
-  custin: "Giá: từ 1,19 tỷ",
-  elentra: "Giá: từ 769 triệu",
-  "i10-hatchback": "Giá: từ 360 triệu",
-  i10: "Giá: từ 380 triệu",
-  ioniq5: "Giá: từ 1,3 tỷ",
-  palisade: "Giá: từ 1,589 tỷ",
-  santafe: "Giá: từ 1,056 tỷ",
-  stargazer: "Giá: từ 620 triệu",
-  tucson: "Giá: từ 825 triệu",
-  venue: "Giá: từ 499 triệu",
-};
-
 async function getSlideImages() {
   const slidesDir = path.join(process.cwd(), "public", "slides");
 
@@ -123,7 +109,7 @@ async function getProducts() {
           slug,
           image: `/product/${encodeURIComponent(fileName)}`,
           name: productNameMap[slug] ?? toTitleCase(slug),
-          price: productPriceMap[slug] ?? "Giá: Liên hệ",
+          price: getStartingPriceLabel(slug),
         };
       });
   } catch {

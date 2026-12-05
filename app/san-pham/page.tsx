@@ -3,6 +3,7 @@ import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { getStartingPriceLabel } from "@/app/data/carPricing";
 
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
 
@@ -92,6 +93,7 @@ async function getProducts() {
           type,
           image: `/product/${encodeURIComponent(fileName)}`,
           name: productNameMap[slug] ?? toTitleCase(slug),
+          price: getStartingPriceLabel(slug),
         };
       });
   } catch {
@@ -177,6 +179,7 @@ export default async function Page({
               <div className="mt-4 text-sm font-semibold text-zinc-700">
                 {product.name}
               </div>
+              <p className="mt-1 text-sm font-bold text-[#103461]">{product.price ?? "Giá liên hệ"}</p>
             </Link>
           </article>
         ))}
