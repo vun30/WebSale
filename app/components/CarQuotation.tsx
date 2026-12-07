@@ -2,20 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { CarAppearance } from "@/app/data/carAppearance";
 import { formatVnd as money, registrationFeeLabels, type CarQuote, type RegistrationFee } from "@/app/data/carQuote";
-import CarPaintPreview from "./CarPaintPreview";
 
 const feeKeys = Object.keys(registrationFeeLabels) as RegistrationFee[];
 
 type CarQuotationProps = {
-  carName: string;
-  appearance?: CarAppearance;
   quotes: CarQuote[];
   gifts?: string[];
 };
 
-export default function CarQuotation({ carName, appearance, quotes, gifts }: CarQuotationProps) {
+export default function CarQuotation({ quotes, gifts }: CarQuotationProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selected = quotes[selectedIndex] ?? quotes[0];
   if (!selected) return null;
@@ -33,45 +29,42 @@ export default function CarQuotation({ carName, appearance, quotes, gifts }: Car
       <h2 id="bao-gia-title" className="mb-5 text-2xl font-extrabold">Báo giá lăn bánh</h2>
 
       <div className="space-y-5 sm:space-y-6">
-        <div className={`grid gap-4${appearance ? " md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-8" : ""}`}>
-          {appearance && <CarPaintPreview carName={carName} appearance={appearance} fixedColor={selected.fixedColor} />}
-          <div className="min-w-0 space-y-4">
-            <div>
-              <label htmlFor="quote-variant" className="mb-1 block text-sm font-semibold text-zinc-700">
-                Phiên bản
-              </label>
-              <select
-                id="quote-variant"
-                value={selectedIndex}
-                onChange={(event) => setSelectedIndex(Number(event.target.value))}
-                className="block min-h-11 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-              >
-                {quotes.map((quote, index) => (
-                  <option key={quote.name} value={index}>{quote.name}</option>
-                ))}
-              </select>
-            </div>
-            <dl aria-live="polite" aria-atomic="true" className="grid gap-1 rounded-lg bg-zinc-50 px-3 py-3 sm:px-4 sm:py-4">
-              {discount !== undefined && (
-                <>
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2">
-                    <dt className="text-sm font-semibold text-zinc-700">Giá trước ưu đãi</dt>
-                    <dd className="text-base font-bold tabular-nums">{money(basePrice)}</dd>
-                  </div>
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2">
-                    <dt className="text-sm font-semibold text-zinc-700">Ưu đãi</dt>
-                    <dd className="text-base font-bold text-emerald-800 tabular-nums">
-                      {discount > 0 && "−"}{money(discount)}
-                    </dd>
-                  </div>
-                </>
-              )}
-              <div className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2 text-[#0f3167]${discount === undefined ? "" : " mt-1 border-t border-zinc-200 pt-2"}`}>
-                <dt className="text-sm font-bold sm:text-base">{discount === undefined ? "Giá tham khảo" : "Giá sau ưu đãi"}</dt>
-                <dd className="text-lg font-extrabold tabular-nums sm:text-2xl">{money(sellingPrice)}</dd>
-              </div>
-            </dl>
+        <div className="min-w-0 space-y-4">
+          <div>
+            <label htmlFor="quote-variant" className="mb-1 block text-sm font-semibold text-zinc-700">
+              Phiên bản
+            </label>
+            <select
+              id="quote-variant"
+              value={selectedIndex}
+              onChange={(event) => setSelectedIndex(Number(event.target.value))}
+              className="block min-h-11 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            >
+              {quotes.map((quote, index) => (
+                <option key={quote.name} value={index}>{quote.name}</option>
+              ))}
+            </select>
           </div>
+          <dl aria-live="polite" aria-atomic="true" className="grid gap-1 rounded-lg bg-zinc-50 px-3 py-3 sm:px-4 sm:py-4">
+            {discount !== undefined && (
+              <>
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2">
+                  <dt className="text-sm font-semibold text-zinc-700">Giá trước ưu đãi</dt>
+                  <dd className="text-base font-bold tabular-nums">{money(basePrice)}</dd>
+                </div>
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2">
+                  <dt className="text-sm font-semibold text-zinc-700">Ưu đãi</dt>
+                  <dd className="text-base font-bold text-emerald-800 tabular-nums">
+                    {discount > 0 && "−"}{money(discount)}
+                  </dd>
+                </div>
+              </>
+            )}
+            <div className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-2 text-[#0f3167]${discount === undefined ? "" : " mt-1 border-t border-zinc-200 pt-2"}`}>
+              <dt className="text-sm font-bold sm:text-base">{discount === undefined ? "Giá tham khảo" : "Giá sau ưu đãi"}</dt>
+              <dd className="text-lg font-extrabold tabular-nums sm:text-2xl">{money(sellingPrice)}</dd>
+            </div>
+          </dl>
         </div>
 
         {fees && (

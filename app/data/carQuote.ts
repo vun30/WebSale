@@ -1,5 +1,3 @@
-import type { PaintColorId } from "./carAppearance";
-
 export const registrationFeeLabels = {
   registrationTax: "Lệ phí trước bạ (tạm tính)",
   licensePlate: "Đăng ký biển số",
@@ -15,7 +13,6 @@ export type RegistrationFee = keyof typeof registrationFeeLabels;
 
 export type CarQuote = {
   name: string;
-  fixedColor?: PaintColorId;
   basePrice: number;
   discount?: number;
   fees?: Partial<Record<RegistrationFee, number>>;
