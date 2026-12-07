@@ -149,14 +149,11 @@ const carPricing: Record<string, ModelPricing> = {
       quote("Prestige 7 chỗ", 1_499_000_000, 0, 149_900_000, 14_990_000, palisadeFees),
       quote("Calligraphy 8 chỗ", 1_689_000_000, 0, 168_900_000, 16_890_000, palisadeFees),
       quote("Calligraphy 7 chỗ", 1_699_000_000, 0, 169_900_000, 16_990_000, palisadeFees),
-      {
-        ...quote("Prestige 6 chỗ · Trắng · VIN 2024", 1_589_000_000, 100_000_000, 158_900_000, 15_890_000, {
-          ...santaFeFees,
-          liabilityInsurance: 1_100_000,
-          inspection: 140_000,
-        }),
-        fixedColor: "trang",
-      },
+      quote("Prestige 6 chỗ · Trắng · VIN 2024", 1_589_000_000, 100_000_000, 158_900_000, 15_890_000, {
+        ...santaFeFees,
+        liabilityInsurance: 1_100_000,
+        inspection: 140_000,
+      }),
       basePriceOnly("Exclusive 6 chỗ", 1_479_000_000),
     ],
   },

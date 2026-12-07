@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/app/data/productData";
 import CarQuotation from "@/app/components/CarQuotation";
-import { getCarAppearance } from "@/app/data/carAppearance";
 import { getCarPricing, getStartingPrice } from "@/app/data/carPricing";
 
 const BASE_URL = "https://www.hyundaigialaiofficial.com.vn";
@@ -361,7 +360,7 @@ export default async function CarDetailPage({
       <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6">
         <div className="mt-6 space-y-6">
           {pricing && activeSection?.key === "highlights" && (
-            <CarQuotation key={slug} carName={carName} appearance={getCarAppearance(slug)} {...pricing} />
+            <CarQuotation key={slug} {...pricing} />
           )}
 
           {activeSection && (
